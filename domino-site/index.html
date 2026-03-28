@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOMINO | 外見改善 × ショートSNS攻略</title>
+<meta name="description" content="外見と発信を揃えた瞬間、人生は連鎖的に伸びる。DOMINOは、スキルを売るのではなく、あなたが勝てる配置を作るプロジェクトだ。">
+<meta property="og:title" content="DOMINO | 外見改善 × ショートSNS攻略">
+<meta property="og:description" content="努力してるのに勝てない人へ。原因は配置です。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0c0c0b;--bg2:#111110;--bg3:#080807;
+  --b:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.12);
+  --t1:#f0ede6;--t2:#a09890;--t3:#6b6860;--t4:#4a4844;--t5:#3a3834;--t6:#2e2c28;
+  --gold:#c8bfa0;--gdim:rgba(200,191,160,0.2);
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-weight:300;}
+.serif{font-family:'EB Garamond',Georgia,serif;}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--t4);text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.sec{padding:72px 48px;border-bottom:1px solid var(--b);max-width:1152px;margin:0 auto;}
+@media(max-width:768px){.sec{padding:52px 24px;}}
+.wrap{max-width:1152px;margin:0 auto;padding:0 48px;}
+@media(max-width:768px){.wrap{padding:0 24px;}}
+
+/* Buttons */
+.btn-p{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--bg);background:var(--gold);padding:12px 32px;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;transition:opacity .15s;cursor:pointer;border:none;}
+.btn-p:hover{opacity:.88;}
+.btn-s{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--t3);border:1px solid rgba(255,255,255,0.15);padding:12px 28px;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all .15s;cursor:pointer;}
+.btn-s:hover{border-color:rgba(255,255,255,0.3);color:var(--t2);}
+
+/* Grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+@media(max-width:768px){.grid2{grid-template-columns:1fr;}.grid3{grid-template-columns:1fr;}}
+.gcell{background:var(--bg);}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s;}
+nav.scrolled{background:rgba(12,12,11,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--b);}
+.nav-inner{max-width:1152px;margin:0 auto;padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+@media(max-width:768px){.nav-inner{padding:0 24px;}}
+.nav-logo{font-family:'EB Garamond',Georgia,serif;font-size:17px;letter-spacing:.28em;color:var(--t1);text-decoration:none;}
+.nav-links{display:flex;gap:24px;align-items:center;}
+@media(max-width:768px){.nav-links .nav-item{display:none;}}
+.nav-item{font-size:11px;color:var(--t4);letter-spacing:.06em;cursor:pointer;}
+
+/* FV */
+#fv{padding:140px 48px 80px;border-bottom:1px solid var(--b);}
+@media(max-width:768px){#fv{padding:100px 24px 60px;}}
+#fv .wrap{}
+.fv-eye{font-size:11px;letter-spacing:.2em;color:var(--t4);text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:28px;}
+.fv-h1{font-family:'EB Garamond',Georgia,serif;font-size:clamp(36px,5vw,52px);font-weight:400;line-height:1.2;color:var(--t1);margin-bottom:20px;letter-spacing:-.01em;}
+.fv-h1 em{font-style:italic;color:var(--gold);}
+.fv-sub{font-size:14px;color:var(--t3);line-height:1.8;max-width:460px;margin-bottom:36px;font-weight:300;}
+.fv-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+.fv-note{font-size:11px;color:var(--t5);letter-spacing:.04em;}
+
+/* Empathy */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:40px;}
+@media(max-width:768px){.pain-grid{grid-template-columns:1fr;gap:32px;}}
+.pain-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.pain-list li{font-size:13px;color:var(--t3);font-weight:300;line-height:1.65;padding-left:16px;border-left:1px solid rgba(255,255,255,.1);}
+.answer-h{font-family:'EB Garamond',Georgia,serif;font-size:clamp(18px,2.5vw,23px);font-weight:400;color:var(--t1);line-height:1.5;margin-bottom:16px;}
+.answer-h em{font-style:italic;color:var(--gold);}
+.answer-body{font-size:12px;color:var(--t3);line-height:1.9;font-weight:300;}
+
+/* Pillars */
+.pillar{background:var(--bg);padding:32px 28px;}
+.pillar-num{font-size:9px;letter-spacing:.16em;color:var(--t5);text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:14px;}
+.pillar-title{font-family:'EB Garamond',Georgia,serif;font-size:18px;font-weight:400;color:var(--t1);margin-bottom:10px;line-height:1.35;}
+.pillar-body{font-size:11px;color:var(--t3);line-height:1.75;font-weight:300;}
+
+/* Mid CTA */
+.mid-cta{padding:52px 24px;text-align:center;background:var(--bg2);border-bottom:1px solid var(--b);}
+.mid-cta p{font-size:13px;color:var(--t3);margin-bottom:20px;font-weight:300;letter-spacing:.04em;}
+
+/* Instructor */
+.inst-card{background:var(--bg);padding:38px 32px;}
+@media(max-width:768px){.inst-card{padding:28px 20px;}}
+.inst-avatar{width:60px;height:60px;border-radius:50%;overflow:hidden;border:1px solid var(--b2);margin-bottom:16px;background:#1a1917;}
+.inst-avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.inst-avatar-ph{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;}
+.inst-avatar-ph-inner{width:34px;height:44px;background:#252320;border-radius:4px 4px 0 0;}
+.inst-name{font-family:'EB Garamond',Georgia,serif;font-size:22px;font-weight:400;color:var(--t1);margin-bottom:3px;}
+.inst-handle{font-size:10px;color:var(--t5);letter-spacing:.04em;margin-bottom:5px;}
+.inst-domain{font-size:9px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:10px;}
+.inst-tagline{font-size:12px;color:var(--t3);font-weight:300;line-height:1.65;margin-bottom:24px;}
+.inst-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);margin-bottom:24px;}
+.stat{background:var(--bg);padding:14px 12px;}
+.stat-num{font-family:'EB Garamond',Georgia,serif;font-size:17px;color:var(--t1);line-height:1;margin-bottom:3px;}
+.stat-label{font-size:9px;color:var(--t4);letter-spacing:.05em;}
+.inst-quote{border-left:1px solid rgba(200,191,160,.2);padding-left:14px;margin-bottom:22px;}
+.inst-quote p{font-family:'EB Garamond',Georgia,serif;font-size:12px;color:var(--t3);line-height:1.7;font-style:italic;}
+.inst-skills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;}
+.skill-tag{font-size:9px;letter-spacing:.06em;color:var(--t5);border:1px solid rgba(255,255,255,.07);padding:3px 9px;}
+.inst-link{font-size:10px;letter-spacing:.1em;color:var(--t5);border:1px solid rgba(255,255,255,.07);padding:5px 12px;text-decoration:none;display:inline-block;}
+
+/* Why */
+.why-card{background:var(--bg3);padding:28px 24px;}
+.why-num{font-size:10px;letter-spacing:.12em;color:var(--t6);text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:12px;}
+.why-title{font-family:'EB Garamond',Georgia,serif;font-size:15px;font-weight:400;color:#8a8380;line-height:1.4;margin-bottom:8px;}
+.why-body{font-size:11px;color:var(--t4);line-height:1.75;font-weight:300;}
+
+/* Voice */
+.voice-card{background:var(--bg);padding:28px 26px;position:relative;}
+.voice-card.full{grid-column:1/-1;}
+@media(max-width:768px){.voice-card.full{grid-column:1;}}
+.voice-wm{position:absolute;top:24px;right:24px;font-family:'EB Garamond',Georgia,serif;font-size:28px;color:rgba(255,255,255,.04);line-height:1;user-select:none;}
+.voice-meta{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.voice-av{width:36px;height:36px;border-radius:50%;background:#1a1917;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t4);flex-shrink:0;}
+.voice-name{font-size:12px;color:var(--t2);margin-bottom:2px;}
+.voice-plan{font-size:9px;color:var(--t5);letter-spacing:.04em;}
+.voice-body{font-size:11px;color:var(--t3);line-height:1.85;font-weight:300;margin-bottom:16px;}
+.voice-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.vtag{font-size:9px;letter-spacing:.04em;color:var(--gold);border:1px solid rgba(200,191,160,.18);padding:2px 8px;}
+
+/* Plan */
+.plan-wrap{max-width:480px;margin:40px auto 0;}
+.plan-card{background:var(--bg2);border:1px solid rgba(200,191,160,.15);padding:44px 40px;position:relative;}
+@media(max-width:768px){.plan-card{padding:32px 24px;}}
+.plan-top-line{position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.plan-badge{font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-family:'DM Sans',sans-serif;margin-bottom:18px;display:block;}
+.plan-name{font-family:'EB Garamond',Georgia,serif;font-size:22px;font-weight:400;color:var(--t1);margin-bottom:6px;}
+.plan-price{font-family:'EB Garamond',Georgia,serif;font-size:36px;font-weight:400;color:var(--gold);line-height:1;margin-bottom:4px;}
+.plan-note{font-size:10px;color:var(--t4);letter-spacing:.04em;margin-bottom:24px;}
+.plan-div{width:28px;height:1px;background:rgba(200,191,160,.22);margin-bottom:20px;}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.plan-feats li{font-size:12px;color:var(--t3);font-weight:300;padding-left:14px;position:relative;line-height:1.5;}
+.plan-feats li::before{content:'—';position:absolute;left:0;color:var(--t5);}
+.plan-target{font-size:11px;color:var(--t4);line-height:1.7;padding:12px 14px;border:1px solid rgba(255,255,255,.06);}
+.install-bar{background:var(--bg);border:1px solid rgba(200,191,160,.1);border-top:none;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;}
+.install-title{font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:3px;}
+.install-body{font-size:11px;color:var(--t4);font-weight:300;line-height:1.65;}
+.plan-cta{text-align:center;margin-top:32px;}
+.plan-cta-note{font-size:11px;color:var(--t5);margin-top:12px;letter-spacing:.03em;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06);}
+.faq-btn{width:100%;background:none;border:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;text-align:left;}
+.faq-q{font-size:13px;color:var(--t3);font-weight:300;line-height:1.5;font-family:'DM Sans',sans-serif;}
+.faq-icon{font-size:18px;color:var(--t5);flex-shrink:0;margin-top:1px;transition:transform .2s;display:inline-block;}
+.faq-a{font-size:12px;color:var(--t4);font-weight:300;line-height:1.8;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.faq-a.open{max-height:200px;padding-bottom:16px;}
+
+/* Final CTA */
+.final-cta{padding:96px 48px;text-align:center;}
+@media(max-width:768px){.final-cta{padding:64px 24px;}}
+.final-h{font-family:'EB Garamond',Georgia,serif;font-size:clamp(26px,4vw,36px);font-weight:400;color:var(--t1);line-height:1.35;margin-bottom:14px;}
+.final-h em{font-style:italic;color:var(--gold);}
+.final-body{font-size:13px;color:var(--t3);max-width:420px;margin:0 auto 40px;font-weight:300;line-height:1.8;}
+.final-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+/* Footer */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:28px 48px;}
+@media(max-width:768px){footer{padding:24px 24px;}}
+.footer-inner{max-width:1152px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;}
+.footer-logo{font-family:'EB Garamond',Georgia,serif;font-size:13px;letter-spacing:.25em;color:var(--t5);}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px;}
+.footer-links a{font-size:10px;color:var(--t6);letter-spacing:.04em;text-decoration:none;}
+
+/* Sticky */
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(12,12,11,.95);border-top:1px solid var(--b);backdrop-filter:blur(12px);padding:10px 48px;display:flex;justify-content:space-between;align-items:center;}
+@media(max-width:768px){.sticky{padding:10px 16px;}}
+.sticky-text{font-size:11px;color:var(--t5);letter-spacing:.04em;}
+@media(max-width:768px){.sticky-text{display:none;}}
+.sticky-ctas{display:flex;gap:8px;margin-left:auto;}
+
+/* Section headings */
+.sec-h{font-family:'EB Garamond',Georgia,serif;font-size:clamp(22px,3vw,28px);font-weight:400;color:var(--t1);}
+.sec-h em{font-style:italic;color:var(--gold);}
+.sec-sub{font-size:13px;color:var(--t3);font-weight:300;line-height:1.75;margin-top:8px;}
+
+/* Fade in */
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.fade.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">DOMINO</a>
+    <div class="nav-links">
+      <span class="nav-item">DOMINOとは</span>
+      <span class="nav-item">プログラム</span>
+      <span class="nav-item">講師紹介</span>
+      <span class="nav-item">料金</span>
+      <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener" style="padding:7px 18px;font-size:10px;">無料相談</a>
+    </div>
+  </div>
+</nav>
+
+<!-- FV -->
+<section id="fv">
+  <div class="wrap">
+    <p class="fv-eye">外見改善 × ショートSNS攻略</p>
+    <h1 class="fv-h1">努力してるのに<br>勝てない人へ。<br>原因は<em>&#8220;配置&#8221;</em>です。</h1>
+    <p class="fv-sub">外見と発信を揃えた瞬間、人生は連鎖的に伸びる。<br>DOMINOは、スキルを売るのではなく、あなたが勝てる配置を作るプロジェクトだ。</p>
+    <div class="fv-ctas">
+      <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">無料相談に申し込む →</a>
+      <a class="btn-s" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">LINEで詳細を受け取る</a>
+    </div>
+    <p class="fv-note">強引な営業はしません。まず、話を聞かせてください。</p>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section style="border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow">こんな悩みはないか</p>
+    <div class="pain-grid">
+      <ul class="pain-list fade">
+        <li>外見に自信がなく、SNS発信に踏み出せない</li>
+        <li>フォロワーが伸びない。投稿しても反応がない</li>
+        <li>外見・発信・収益がバラバラで、線にならない</li>
+        <li>努力は続けているのに、周囲との差が縮まらない</li>
+        <li>勝ち筋が見えないまま、時間だけが過ぎていく</li>
+      </ul>
+      <div class="fade">
+        <h2 class="answer-h">問題は、努力量ではない。<br>配置の設計が<em>ずれているだけ</em>だ。</h2>
+        <p class="answer-body">ドミノの最初の一手が正しい場所に置かれると、あとは連鎖する。外見、発信、影響力、収益——これらは別々に攻略するものではなく、正しい順序と配置で統合するものだ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section style="background:var(--bg3);border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow" style="margin-bottom:12px;">提供領域</p>
+    <h2 class="sec-h">DOMINOが設計する、<em>3つの領域</em></h2>
+    <div class="grid3 fade" style="margin-top:36px;">
+      <div class="pillar"><p class="pillar-num">01 — 外見改善</p><h3 class="pillar-title">見られ方の<br>土台をつくる</h3><p class="pillar-body">服装・髪型・肌・姿勢・表情。パーソナル診断から始める外見改善ロードマップで、最速で印象を変える。</p></div>
+      <div class="pillar"><p class="pillar-num">02 — ショートSNS</p><h3 class="pillar-title">アルゴリズムで<br>拡散を設計する</h3><p class="pillar-body">投稿構成・サムネイル・導線設計。TikTok / Reels / Shorts の仕組みを理解し、フォロワーと収益を伸ばす。</p></div>
+      <div class="pillar"><p class="pillar-num">03 — 統合設計</p><h3 class="pillar-title">勝てる配置を<br>構築する</h3><p class="pillar-body">外見と発信を一つの戦略として統合し、モテ・影響力・収益が連鎖する人生の設計図をつくる。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<div class="mid-cta">
+  <p>外見とSNSを同時に攻略したい方へ。まずは話を聞いてみてください。</p>
+  <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">無料相談に申し込む →</a>
+</div>
+
+<!-- INSTRUCTOR -->
+<section style="border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow" style="margin-bottom:12px;">Instructor</p>
+    <h2 class="sec-h">なぜ、<em>この2人</em>なのか。</h2>
+    <p class="sec-sub">外見改善の専門家と、SNS・モテ攻略のプロが組む。それ自体が、DOMINOの答えだ。</p>
+
+    <div class="grid2 fade" style="margin-top:40px;">
+      <div class="inst-card">
+        <div class="inst-avatar"><div class="inst-avatar-ph"><div class="inst-avatar-ph-inner"></div></div></div>
+        <p class="inst-name">パチくん</p>
+        <p class="inst-handle">@pachi_summer</p>
+        <p class="inst-domain">外見改善 / 垢抜けの本質</p>
+        <p class="inst-tagline">最短・最速・最安で垢抜ける方法を体系化。DOMINOの外見改善設計を担う。</p>
+        <div class="inst-stats">
+          <div class="stat"><p class="stat-num">100名超</p><p class="stat-label">サロン所属人数</p></div>
+          <div class="stat"><p class="stat-num">骨格</p><p class="stat-label">造形逆算メソッド</p></div>
+          <div class="stat"><p class="stat-num" style="font-size:13px;">DOMINO®</p><p class="stat-label">共同運営者</p></div>
+          <div class="stat"><p class="stat-num">最短</p><p class="stat-label">最速・最安で垢抜け</p></div>
+        </div>
+        <blockquote class="inst-quote"><p>外見を変えるのは、自信を持つためじゃない。勝てる土台をつくるためだ。</p></blockquote>
+        <div class="inst-skills"><span class="skill-tag">骨格・造形分析</span><span class="skill-tag">垢抜けサロン運営</span><span class="skill-tag">スキンケア設計</span><span class="skill-tag">外見×SNS統合</span></div>
+        <a class="inst-link" href="https://x.com/pachi_summer" target="_blank" rel="noopener">X @pachi_summer →</a>
+      </div>
+      <div class="inst-card">
+        <div class="inst-avatar"><div class="inst-avatar-ph"><div class="inst-avatar-ph-inner"></div></div></div>
+        <p class="inst-name">しおたん</p>
+        <p class="inst-handle">@tantan_pua_</p>
+        <p class="inst-domain">SNS × モテ戦略</p>
+        <p class="inst-tagline">SNS総フォロワー30万。YouTube銀の盾。DOMINOのSNS・モテ設計を担う。</p>
+        <div class="inst-stats">
+          <div class="stat"><p class="stat-num">30万</p><p class="stat-label">SNS総フォロワー</p></div>
+          <div class="stat"><p class="stat-num">銀の盾</p><p class="stat-label">YouTube</p></div>
+          <div class="stat"><p class="stat-num">300名↑</p><p class="stat-label">経験人数</p></div>
+          <div class="stat"><p class="stat-num">40名↑</p><p class="stat-label">コンサル生実績</p></div>
+        </div>
+        <blockquote class="inst-quote"><p>モテるのも、バズるのも、構造の話だ。正しい配置を作れば、あとは連鎖する。</p></blockquote>
+        <div class="inst-skills"><span class="skill-tag">SNS総合戦略</span><span class="skill-tag">YouTube運用</span><span class="skill-tag">モテ・恋愛設計</span><span class="skill-tag">影響力×収益化</span></div>
+        <a class="inst-link" href="https://x.com/tantan_pua_" target="_blank" rel="noopener">X @tantan_pua_ →</a>
+      </div>
+    </div>
+
+    <div class="grid3 fade" style="background:var(--bg3);margin-top:1px;">
+      <div class="why-card"><p class="why-num">理由 01</p><h4 class="why-title">分断を埋めるためだ</h4><p class="why-body">外見改善サービスはSNSを教えられない。SNS系スクールは外見設計に弱い。その分断を埋められるのは、両方の専門家が組んだときだけだ。</p></div>
+      <div class="why-card"><p class="why-num">理由 02</p><h4 class="why-title">再現性を担保するためだ</h4><p class="why-body">外見という土台と、SNS・モテという拡散手段が揃って初めて、誰でも再現できる勝ちパターンが完成する。</p></div>
+      <div class="why-card"><p class="why-num">理由 03</p><h4 class="why-title">数字が証明している</h4><p class="why-body">サロン所属100名超・フォロワー30万・コンサル生40名超。2人の実績は、DOMINOのメソッドが再現された現実であることを証明している。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section style="background:var(--bg3);border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow" style="margin-bottom:12px;">Voice</p>
+    <h2 class="sec-h">実際に、<em>こう変わった。</em></h2>
+    <p class="sec-sub">DOMINOを経た受講生の声。数字より先に、人生が変わった。</p>
+    <div class="grid2 fade" style="margin-top:36px;">
+      <div class="voice-card"><span class="voice-wm">01</span><div class="voice-meta"><div class="voice-av">27</div><div><p class="voice-name">会社員・27歳（営業職）</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">最初は半信半疑でした。外見を整えて発信の方向性を決めただけで、2ヶ月でフォロワーが1,200人→8,000人に。「人からの扱い」が明らかに変わり、副業で月20万円安定して稼げています。</p><div class="voice-tags"><span class="vtag">フォロワー 1,200→8,000</span><span class="vtag">副業月収 20万円</span></div></div>
+      <div class="voice-card"><span class="voice-wm">02</span><div class="voice-meta"><div class="voice-av">22</div><div><p class="voice-name">大学生・22歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">ずっと「なんかダサい」と言われ続けてきて自信が持てなかったんですが、DOMINOで教わった通りに外見を整えたら、初対面での反応が明らかに変わりました。TikTokも伸び始めて、初めて「自分でも勝てるかも」と思えました。</p><div class="voice-tags"><span class="vtag">初対面の反応が変化</span><span class="vtag">TikTok成長</span></div></div>
+      <div class="voice-card"><span class="voice-wm">03</span><div class="voice-meta"><div class="voice-av">25</div><div><p class="voice-name">フリーター・25歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">今まで何やっても中途半端でした。DOMINOは「何をやるか」じゃなくて"どう並べるか"を教えてくれた。外見→SNS→導線の設計を変えただけで、3ヶ月で初収益（約15万円）を達成しました。</p><div class="voice-tags"><span class="vtag">3ヶ月で初収益 15万円</span></div></div>
+      <div class="voice-card"><span class="voice-wm">04</span><div class="voice-meta"><div class="voice-av">29</div><div><p class="voice-name">IT企業勤務・29歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">DOMINOでは全部「順番」と「基準」が明確なので、迷わず動けたのがよかった。結果として、マッチングアプリのいいね数が約3倍に増え、彼女もできました。</p><div class="voice-tags"><span class="vtag">マッチングいいね 3倍</span><span class="vtag">彼女できた</span></div></div>
+      <div class="voice-card"><span class="voice-wm">05</span><div class="voice-meta"><div class="voice-av">24</div><div><p class="voice-name">美容未経験・24歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">外見改善ってセンスだと思ってました。でも「型」と「優先順位」があると知れたのが衝撃でした。肌・髪・服を整えて発信も始めたら周りから「垢抜けたね」と言われ、自己肯定感が一気に上がりました。</p><div class="voice-tags"><span class="vtag">「垢抜けたね」と言われる</span><span class="vtag">自己肯定感向上</span></div></div>
+      <div class="voice-card"><span class="voice-wm">06</span><div class="voice-meta"><div class="voice-av">26</div><div><p class="voice-name">営業職・26歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body">「バズる構造」と「見られ方」を理解してから、投稿の反応が一気に変わり、1投稿で10万インプレッションを超えることも。そこからLINE導線を作って、初めて商品が売れました。</p><div class="voice-tags"><span class="vtag">1投稿 10万imp超え</span><span class="vtag">SNS経由で初売上</span></div></div>
+      <div class="voice-card full"><span class="voice-wm">07</span><div class="voice-meta"><div class="voice-av">28</div><div><p class="voice-name">公務員・28歳</p><p class="voice-plan">1年プラン</p></div></div><p class="voice-body" style="max-width:560px;">一番良かったのは、「自信がある状態」が作れたことです。外見が整って発信にも軸ができて、人前に出るのが怖くなくなりました。副業での収益も出始めて、人生の選択肢が広がった感覚があります。</p><div class="voice-tags"><span class="vtag">人前への恐怖がなくなった</span><span class="vtag">副業収益スタート</span><span class="vtag">人生の選択肢が広がった</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section style="border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow" style="margin-bottom:12px;">Plan</p>
+    <h2 class="sec-h">料金プラン</h2>
+    <p class="sec-sub">価格は面談にてご案内しています。分割払いにも対応しています。</p>
+    <div class="plan-wrap fade">
+      <div class="plan-card">
+        <div class="plan-top-line"></div>
+        <span class="plan-badge">DOMINO Standard</span>
+        <p class="plan-name">1年プラン</p>
+        <p class="plan-price">ASK</p>
+        <p class="plan-note">※ 面談にてご案内</p>
+        <div class="plan-div"></div>
+        <ul class="plan-feats">
+          <li>外見改善ロードマップ</li>
+          <li>SNS運用・収益化設計</li>
+          <li>個別面談（月2回）</li>
+          <li>投稿添削・フィードバック</li>
+          <li>コミュニティ参加</li>
+          <li>収益化導線の設計サポート</li>
+        </ul>
+        <div class="plan-target">外見とSNSを統合し、収益化・影響力の拡大まで本格的に設計したい方向け。外見と発信習慣が定着するには最低1年の実践期間が必要なため、1プランに絞ってご提供しています。</div>
+      </div>
+      <div class="install-bar">
+        <span style="font-size:14px;flex-shrink:0;margin-top:1px;">💳</span>
+        <div><p class="install-title">分割払い対応</p><p class="install-body">クレジットカード・分割払いに対応。月々の負担に合わせた支払い方法は面談時にご相談ください。</p></div>
+      </div>
+    </div>
+    <div class="plan-cta">
+      <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">料金・詳細を面談で確認する →</a>
+      <p class="plan-cta-note">強引な営業はしません。まずは話を聞くだけでも大丈夫です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--bg3);border-bottom:1px solid var(--b);">
+  <div class="sec">
+    <p class="eyebrow" style="margin-bottom:12px;">FAQ</p>
+    <h2 class="sec-h" style="margin-bottom:32px;">よくある質問</h2>
+    <div style="max-width:680px;">
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">顔出しは必須ですか？</span><span class="faq-icon">＋</span></button><p class="faq-a open">顔出しを前提としたプログラムです。ただしまずは無料相談でご状況をお聞きした上でご案内します。</p></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">会社員でも参加できますか？</span><span class="faq-icon">＋</span></button><p class="faq-a">はい。受講生の多くは会社員です。週1〜2時間程度の時間があれば取り組めるカリキュラム設計になっています。</p></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">SNSは全くの初心者ですが大丈夫ですか？</span><span class="faq-icon">＋</span></button><p class="faq-a">問題ありません。ゼロから始めた受講生が多数います。アカウント設計から投稿構成まで一から設計します。</p></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">分割払いはできますか？</span><span class="faq-icon">＋</span></button><p class="faq-a">対応しています。クレジットカード払い・分割払いが可能です。詳細は面談時にご相談ください。</p></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">どのくらいで成果が出ますか？</span><span class="faq-icon">＋</span></button><p class="faq-a">外見の変化は早い方で1〜2ヶ月、SNSの成長は3ヶ月以降から顕著になるケースが多いです。行動量と実践の質によって変わります。</p></div>
+      <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)"><span class="faq-q">無料相談で何を話しますか？</span><span class="faq-icon">＋</span></button><p class="faq-a">現在の状況・目標・悩みをヒアリングし、DOMINOが合うかどうかを一緒に確認します。強引な案内は一切しません。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2 class="final-h">小さな一手が、<br><em>すべてを変える。</em></h2>
+  <p class="final-body">DOMINOは、あなたに「努力」を売らない。あなたが勝てる「配置」を一緒に設計するプロジェクトだ。</p>
+  <div class="final-ctas">
+    <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">無料相談に申し込む →</a>
+    <a class="btn-s" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">LINEで詳細を受け取る</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">DOMINO</span>
+    <div class="footer-links">
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener">お問い合わせ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky">
+  <span class="sticky-text">外見 × SNS の統合プログラム — DOMINO</span>
+  <div class="sticky-ctas">
+    <a class="btn-s" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener" style="padding:7px 14px;font-size:10px;">LINE →</a>
+    <a class="btn-p" href="https://lin.ee/tEfAKDR" target="_blank" rel="noopener" style="padding:7px 18px;font-size:10px;">無料相談 →</a>
+  </div>
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', function() {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// FAQ accordion
+function toggleFaq(btn) {
+  var icon = btn.querySelector('.faq-icon');
+  var answer = btn.nextElementSibling;
+  var isOpen = answer.classList.contains('open');
+  answer.classList.toggle('open', !isOpen);
+  icon.style.transform = isOpen ? 'none' : 'rotate(45deg)';
+}
+
+// Fade in on scroll
+var fades = document.querySelectorAll('.fade');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+fades.forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
